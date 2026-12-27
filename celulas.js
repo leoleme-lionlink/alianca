@@ -61,7 +61,7 @@
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(state.map);
     state.presencial.forEach((cell) => {
       const icon = L.divIcon({ className: '', html: '<span class="cell-pin" style="display:block;width:20px;height:20px"></span>', iconSize:[20,20], iconAnchor:[10,10] });
-      const marker = L.marker([cell.latitude, cell.longitude], { icon }).addTo(state.map);
+      const marker = L.marker([cell.latitude, cell.longitude], { icon, title:cell.nome, alt:cell.nome }).addTo(state.map);
       marker.bindPopup(`<strong>${escapeHTML(cell.nome)}</strong><br>${escapeHTML(cell.referencia)}<br>${escapeHTML(cell.diaSemana)} · ${escapeHTML(cell.horario)}`);
       marker.on('click', () => activateCard(cell.id)); state.markers.set(cell.id, marker);
     });
@@ -80,8 +80,7 @@
     els.count.textContent = `${cells.length} pontos de teste`;
     els.list.innerHTML = cells.map((cell) => {
       const distance = cell.distance == null ? cell.regiao : `${cell.distance.toFixed(1).replace('.', ',')} km`;
-      const route = `https://www.google.com/maps/dir/?api=1&destination=${cell.latitude},${cell.longitude}`;
-      return `<article class="cell-card" data-id="${escapeHTML(cell.id)}"><div class="cell-card-top"><div><h4>${escapeHTML(cell.nome)}</h4><p class="reference">Referência: ${escapeHTML(cell.referencia)}</p></div><span class="distance">${escapeHTML(distance)}</span></div><p>${escapeHTML(titleCase(cell.diaSemana))} · ${escapeHTML(cell.horario)}</p><p>${escapeHTML(cell.bairro)} · ${escapeHTML(cell.cidade)}</p><button class="map-focus" type="button">Ver no mapa</button><a class="route-link" href="${route}" target="_blank" rel="noopener">Ver rota ↗</a></article>`;
+      return `<article class="cell-card" data-id="${escapeHTML(cell.id)}"><div class="cell-card-top"><div><h4>${escapeHTML(cell.nome)}</h4><p class="reference">Referência: ${escapeHTML(cell.referencia)}</p></div><span class="distance">${escapeHTML(distance)}</span></div><p>${escapeHTML(titleCase(cell.diaSemana))} · ${escapeHTML(cell.horario)}</p><p>${escapeHTML(cell.bairro)} · ${escapeHTML(cell.cidade)}</p><button class="map-focus" type="button">Ver no mapa</button></article>`;
     }).join('');
     els.list.querySelectorAll('.cell-card').forEach((card) => {
       const open = () => { const marker = state.markers.get(card.dataset.id); if (marker && state.map) { state.map.setView(marker.getLatLng(), 14); marker.openPopup(); activateCard(card.dataset.id); } };
@@ -92,8 +91,8 @@
       const bounds = L.latLngBounds(cells.slice(0, 5).map((cell) => [cell.latitude, cell.longitude])); bounds.extend(origin); state.map.fitBounds(bounds, { padding:[35,35], maxZoom:13 });
       if (state.originMarker) state.originMarker.remove();
       state.originMarker = L.circleMarker(origin, { radius:8, color:'#3A0505', fillColor:'#C9A227', fillOpacity:1, weight:3 }).addTo(state.map).bindPopup('Sua referência de busca');
-      setStatus(`Resultados ordenados pela distância de ${label}.`);
     }
+    if (origin) setStatus(`Resultados ordenados pela distância de ${label}.`);
   }
 
   async function geocode(query, signal) {
@@ -148,7 +147,7 @@
   function renderOnline(day) {
     const cells = state.online.filter((cell) => !day || cell.diaSemana === day);
     els.dayFilters.querySelectorAll('.day-filter').forEach((button) => { const active = button.dataset.day === day; button.classList.toggle('is-active', active); button.setAttribute('aria-pressed', String(active)); });
-    els.onlineList.innerHTML = cells.length ? cells.map((cell) => `<article class="online-card"><span class="online-day">${escapeHTML(titleCase(cell.diaSemana))} · ${escapeHTML(cell.horario)}</span><h3>${escapeHTML(cell.nome)}</h3><p>Reunião online de demonstração. O acesso real será enviado após confirmação.</p><a href="https://wa.me/5511988916868">Solicitar informações ↗</a></article>`).join('') : '<p class="empty-state">Não há encontro de demonstração neste dia.</p>';
+    els.onlineList.innerHTML = cells.length ? cells.map((cell) => `<article class="online-card"><span class="online-day">${escapeHTML(titleCase(cell.diaSemana))} · ${escapeHTML(cell.horario)}</span><h3>${escapeHTML(cell.nome)}</h3><p>Horário de demonstração. Para conhecer os grupos disponíveis, fale com a igreja.</p><a href="https://wa.me/5511988916868">Solicitar informações ↗</a></article>`).join('') : '<p class="empty-state">Não há encontro de demonstração neste dia.</p>';
   }
 
   function initOnline() {

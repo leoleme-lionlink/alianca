@@ -3,43 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Encontre uma célula presencial ou online da Aliança. Protótipo de demonstração com dados fictícios.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https://nominatim.openstreetmap.org https://*.tile.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Encontre uma célula — Aliança</title>
-  <link rel="icon" href="imagens/logo-bordo-transparente.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <title>Encontre uma célula | Aliança</title>
+  <meta name="description" content="Veja como participar de um pequeno grupo da Aliança. Busca em demonstração com dados fictícios.">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https://nominatim.openstreetmap.org https://*.tile.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#750B0B">
+  <link rel="icon" href="imagens/simbolo.png">
+  <link rel="preload" href="fontes/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="fontes.css">
+  <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="celulas.css">
-  <script src="vendor/leaflet/leaflet.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
   <script src="celulas.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<body id="inicio" class="interna encontre-uma-celula">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="seta" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="fora" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="mapa" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="tempo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/></symbol>
+      <symbol id="ver" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke-width=".7"/></symbol>
+    </defs>
+  </svg>
   <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Aliança — início"><img src="imagens/logo-bordo-transparente.png" alt="Aliança" width="190" height="61"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="sr-only">Abrir menu</span><span></span><span></span><span></span></button>
-      <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
-        <a href="sobre.html">Sobre</a><a href="participe.html">Participe</a><a aria-current="page" href="encontre-uma-celula.html">Células</a><a href="formacao.html">Formação</a><a href="acao-social.html">Ação Social</a><a href="adoracao.html">Adoração</a><a class="nav-cta" href="contato.html">Venha nos visitar</a>
+    <div class="wrap mast">
+      <a href="index.html" aria-label="Aliança, início"><img class="marca" src="imagens/logo-bordo-transparente.png" width="1961" height="474" alt="Aliança"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" type="button"><span class="sr-only">Abrir menu</span><i></i><i></i><i></i></button>
+      <nav id="menu-principal" aria-label="Navegação principal">
+        <a href="sobre.html">Sobre</a><a href="participe.html">Participe</a><a aria-current="page" href="encontre-uma-celula.html">Células</a>
+        <a href="formacao.html">Formação</a><a href="acao-social.html">Ação social</a><a href="adoracao.html">Adoração</a>
       </nav>
+      <a class="btn primary" href="contato.html"><span>Venha<span class="optional"> nos</span> visitar</span> <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#seta"/></svg></a>
     </div>
   </header>
-
   <main id="conteudo">
-    <section class="cell-hero">
-      <div class="container cell-hero-grid">
-        <div><p class="eyebrow eyebrow-light">Comunhão que acontece perto</p><h1>Encontre uma <em>célula.</em></h1></div>
-        <div><p>Há um lugar à mesa para você. Procure uma reunião presencial perto de onde está ou encontre uma opção online pelo dia da semana.</p></div>
+    <section class="opening wine page-open" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="label">Células</p>
+        <h1 id="page-title">Encontre<br><em>uma célula.</em></h1>
+        <p class="lead">Durante a semana, a gente se reúne em pequenos grupos para conversar, orar e estudar a Bíblia. Conte à equipe em que bairro você mora.</p>
+        <div class="actions"><a class="btn light" href="https://wa.me/5511988916868?text=Ol%C3%A1%21%20Gostaria%20de%20participar%20de%20uma%20c%C3%A9lula%20da%20Alian%C3%A7a.%20Podem%20me%20orientar%3F">Quero participar <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#fora"/></svg></a><a class="link" href="#demonstracao">Testar a busca <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#seta"/></svg></a></div>
       </div>
+      <div class="cover"><img src="imagens/internas/conversa.webp" srcset="imagens/internas/conversa-sm.webp 600w, imagens/internas/conversa.webp 1080w" sizes="(max-width:740px) 100vw, 51vw" width="1080" height="719" alt="Dois voluntários conversam no café da igreja." fetchpriority="high"></div>
     </section>
-
-    <section class="cell-finder" aria-labelledby="finder-title">
-      <div class="container">
-        <div class="demo-alert" role="note"><strong>Protótipo para validação</strong><span>As células, dias e horários desta página são fictícios. Os pontos no mapa são locais públicos reais usados somente para testar a experiência.</span></div>
+    <section class="cell-finder" id="demonstracao" aria-labelledby="finder-title">
+      <div class="wrap">
+        <div class="demo-alert" role="note"><strong>Mapa de demonstração</strong><span>Os grupos e horários abaixo são fictícios. Os pontos no mapa são referências para teste, não endereços de reuniões. Para participar, fale com a equipe.</span></div>
         <h2 class="sr-only" id="finder-title">Buscar células</h2>
         <div class="mode-tabs" role="tablist" aria-label="Modalidade da célula">
           <button id="tab-presencial" class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-presencial" data-mode="presencial"><span>01</span> Presencial</button>
@@ -48,32 +63,45 @@
 
         <section id="panel-presencial" class="mode-panel" role="tabpanel" aria-labelledby="tab-presencial">
           <div class="search-block">
-            <div><p class="eyebrow">Onde você está?</p><h2>Veja o que está mais perto.</h2></div>
-            <form id="address-form" class="address-form" role="search">
+            <div><p class="label">Onde você está?</p><h2>Veja o que está <em>mais perto.</em></h2></div>
+            <form id="address-form" class="address-form" role="search" aria-label="Consultar pontos de demonstração">
               <label for="address-input">Rua, CEP, bairro ou cidade</label>
-              <div class="search-row"><input id="address-input" name="endereco" type="search" autocomplete="street-address" placeholder="Ex.: Vila Mariana, São Paulo" required><button class="button button-wine" type="submit">Buscar</button></div>
+              <div class="search-row"><input id="address-input" name="endereco" type="search" autocomplete="street-address" placeholder="Ex.: Vila Mariana, São Paulo" required><button class="btn primary" type="submit">Buscar</button></div>
               <button id="location-button" class="location-button" type="button"><span aria-hidden="true">◎</span> Usar minha localização</button>
-              <p class="privacy-note">Privacidade: a busca envia o texto digitado ao <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim/OpenStreetMap</a>. Ao usar sua localização, o navegador pede sua permissão e este site não armazena as coordenadas. O mapa envia ao OpenStreetMap a área visualizada, e as fontes são carregadas do Google Fonts; esses provedores recebem a requisição e podem processar seu IP conforme as próprias políticas.</p>
+              <details class="privacy-note"><summary>Como é usada a localização?</summary><p>O texto da busca vai para o <a href="https://operations.osmfoundation.org/policies/nominatim/">Nominatim</a>. Para usar sua localização, o navegador pede permissão. O site não grava as coordenadas. O OpenStreetMap recebe seu IP e a área visualizada para exibir o mapa.</p></details>
             </form>
           </div>
           <div id="status-message" class="status-message" role="status" aria-live="polite">Exibindo todos os pontos de demonstração em São Paulo.</div>
           <div class="finder-layout">
-            <div class="results-column"><div class="results-heading"><h3>Resultados</h3><span id="result-count"></span></div><div id="cell-list" class="cell-list"></div></div>
-            <div class="map-column"><div id="cell-map" aria-label="Mapa com pontos de demonstração em São Paulo"></div><p class="map-note">Distâncias em linha reta. Mapa © OpenStreetMap.</p></div>
+            <div class="results-column"><div class="results-heading"><h3>Resultados</h3><span id="result-count"></span></div><div id="cell-list" class="cell-list" tabindex="0" role="region" aria-label="Lista de pontos de demonstração"></div></div>
+            <div class="map-column"><div id="cell-map" role="region" aria-label="Mapa com pontos de demonstração em São Paulo"></div><p class="map-note">Distâncias em linha reta. Mapa © OpenStreetMap. Pontos fictícios.</p></div>
           </div>
         </section>
 
         <section id="panel-online" class="mode-panel" role="tabpanel" aria-labelledby="tab-online" hidden>
-          <div class="online-intro"><p class="eyebrow">De onde você estiver</p><h2>Escolha o melhor dia.</h2><p>Selecione um dia para visualizar as reuniões online de demonstração.</p></div>
-          <div id="day-filters" class="day-filters" aria-label="Filtrar por dia da semana"></div>
+          <div class="online-intro"><p class="label">De onde você estiver</p><h2>Escolha <em>um dia.</em></h2><p>Selecione um dia para visualizar as reuniões online de demonstração.</p></div>
+          <div role="group" id="day-filters" class="day-filters" aria-label="Filtrar por dia da semana"></div>
           <div id="online-list" class="online-list"></div>
         </section>
       </div>
     </section>
 
-    <section class="cell-next-step"><div class="container"><p class="eyebrow eyebrow-light">Antes de participar</p><div><h2>Confirme os detalhes com a nossa equipe.</h2><p>Na versão final, cada encontro terá informações aprovadas pela liderança e um canal seguro para solicitar participação.</p><a class="button button-cream" href="https://wa.me/5511988916868">Falar no WhatsApp <span aria-hidden="true">↗</span></a></div></div></section>
-  </main>
 
-  <footer class="site-footer"><div class="container footer-grid"><a class="footer-brand" href="index.html"><img src="imagens/logo2.png" alt="Aliança" width="180" height="50"></a><p>Amo, Vivo, Sirvo, Sou igreja.</p><div class="footer-links"><a href="sobre.html">Sobre</a><a href="participe.html">Participe</a><a href="encontre-uma-celula.html">Células</a><a href="contato.html">Contato</a></div><div class="footer-bottom"><span>Aliança · Desde 2008</span><span><a href="https://www.instagram.com/ministerio.alianca/">Instagram</a> · <a href="https://www.youtube.com/">YouTube</a> · <a href="https://open.spotify.com/">Spotify</a></span></div></div></footer>
+    <section class="wine next">
+      <div class="wrap">
+        <div><p class="label">Para participar</p>
+        <h2>Converse com <em>a nossa equipe.</em></h2></div>
+        <div class="actions"><a class="btn light" href="https://wa.me/5511988916868">Falar pelo WhatsApp <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#fora"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Conheça também" class="wrap explore"><a href="participe.html">Participe</a><a href="ministerios.html">Ministérios</a><a href="formacao.html">Formação</a><a href="acao-social.html">Ação social</a><a href="adoracao.html">Adoração</a><a href="encontre-uma-celula.html">Células</a></nav>
+    <div class="wrap foot">
+      <a href="index.html" aria-label="Aliança, página inicial"><img src="imagens/logo2.png" width="1961" height="474" alt="Aliança" loading="lazy"></a>
+      <div><a href="contato.html">Contato</a><a href="mailto:falecom@ministerioalianca.com">falecom@ministerioalianca.com</a></div>
+      <div><a href="https://www.instagram.com/sou.alianca/">Instagram</a><a href="https://www.youtube.com/channel/UC9TKE50nN5_vE1WKyVjsvmA">YouTube</a><a href="https://open.spotify.com/intl-pt/artist/5YGoTgB3tEFC3Yy1MtsDwd">Spotify</a></div>
+    </div>
+  </footer>
 </body>
 </html>
