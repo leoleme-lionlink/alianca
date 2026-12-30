@@ -74,6 +74,16 @@ h1 em {font-size:1.39em;line-height:1.05;letter-spacing:-.065em;font-weight:425}
 .gallery-tools button {display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ffffffbd;background:rgb(30 8 3 / 20%)}
 #anterior .ico {transform:rotate(180deg)}
 .gallery-tools button:hover {background:var(--ivory);color:var(--wine)}
+/* Destaque editorial das duas turmas, antes das informações de chegada. */
+.familias {padding-block:clamp(42px,5.4vw,80px);background:var(--ivory)}
+.familias .label {margin-bottom:12px}
+.familias-intro {max-width:66ch;margin:16px 0 27px;color:var(--soft)}
+.turmas-familia {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.turmas-familia article {min-width:0}
+.turmas-familia img {width:100%;aspect-ratio:2.05;object-fit:cover;object-position:50% 36%}
+.turmas-familia .kicker {margin:18px 0 7px}
+.turmas-familia h3+p {margin:10px 0 4px;max-width:52ch;color:var(--soft)}
+@media(max-width:640px){.turmas-familia {grid-template-columns:1fr;gap:26px}.turmas-familia img {aspect-ratio:1.65}.familias-intro {margin-bottom:22px}}
 /* Horários e endereço */
 .directions {background:var(--paper);border-bottom:1px solid var(--line)}
 .when,.when>div {display:flex;align-items:center;color:var(--wine)}
@@ -86,6 +96,7 @@ h1 em {font-size:1.39em;line-height:1.05;letter-spacing:-.065em;font-weight:425}
 .when b {margin:0 4px;color:var(--wine)}
 /* Vida da igreja */
 .bloco {padding-block:var(--space)}
+section#sobre.wrap {background-color:#f4efdd;margin-inline:0;padding-inline:var(--edge)}
 .duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center}
 .texto {max-width:530px}
 .texto>p:not(.label),.caminhos p,.groups h3+p {margin-top:20px;color:var(--soft);text-wrap:pretty}
